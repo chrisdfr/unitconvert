@@ -1,0 +1,18 @@
+{
+    "name": "chrisdfr/unitconvert",
+    "description": "Convertisseur d'unités: température, distance, poids, vitesse",
+    "type": "library",
+    "license": "LGPL-2.1-or-later",
+    "autoload": {
+        "psr-4": {
+            "ChrisDfr\\UnitConvert\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Christophe Dufour",
+            "email": "chrisdfr@proximus.be"
+        }
+    ],
+    "require": {}
+}
