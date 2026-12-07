@@ -8,69 +8,49 @@ declare(strict_types=1);
 
 namespace ChrisDfr\UnitConvert\Temperature;
 
+use ChrisDfr\UnitConvert\Unit\Unit;
 use ValueError;
 
-class Temperature
+class Temperature extends Unit
 {
     /**
-     * Converti une unité de température en une autre
+     * Convertit une valeur en l'unité de base
      * 
-     * @param float $temp
-     * La température à convertir
-     * @param string $from
-     * L'unité de base
-     * @param string $to
-     * L'unité que l'on veut
-     * @param int $precision = 2
-     * [optionnel] Le nombre de décimales à arrondir
-     * @return float
-     */
-    public static function convert(float $temp, string $from, string $to, int $precision = 2): float
-    {
-        $celsius = self::convertToCelsius($temp, $from);
-        $value = self::converCelsiusTo($celsius, $to);
-
-        return round($value, $precision);
-    }
-
-    /**
-     * Converti une température en degrés celsius
-     * 
-     * @param float $temp
-     * La température à convertir
+     * @param float $value
+     * La valeur à convertir
      * @param string $from
      * L'unité de base
      * @throws ValueError
-     * Lance une exception ValueError si une unité de température est inconnue
+     * Lance une exception ValueError si une unité est inconnue
      * @return float
      */
-    protected static function convertToCelsius(float $temp, string $from): float
+    protected static function convertToBase(float $value, string $from): float
     {
         return match(strtoupper($from)) {
-            'C' => $temp,
-            'K' => $temp - 273.15,
-            'F' => ($temp - 32) / 1.8,
+            'C' => $value,
+            'K' => $value - 273.15,
+            'F' => ($value - 32) / 1.8,
             default => throw new ValueError("Unité de température inconnue: $from"),
         };
     }
 
-    /**
-     * Converti des degrés celsius en une autre unité de température
+     /**
+     * Convertit une unité de base en une autre unité
      * 
-     * @param float $temp
-     * La température à convertir
+     * @param float $value
+     * La valeur à convertir
      * @param string $to
      * L'unité que l'on veut
      * @throws ValueError
-     * Lance une exception ValueError si une unité de température est inconnue
+     * Lance une exception ValueError si une unité est inconnue
      * @return float
      */
-    protected static function converCelsiusTo(float $temp, string $to): float
+    protected static function convertBaseTo(float $value, string $to): float
     {
         return match(strtoupper($to)) {
-            'C' => $temp,
-            'K' => $temp + 273.15,
-            'F' => ($temp * 1.8) + 32,
+            'C' => $value,
+            'K' => $value + 273.15,
+            'F' => ($value * 1.8) + 32,
             default => throw new ValueError("Unité de température inconnue: $to"),
         };
     }
